@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  php-test:
+    build: .
+    container_name: whatsapp-crypto-php
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./samples:/app/samples
+      - ./composer.json:/app/composer.json
+      - ./php.ini:/usr/local/etc/php/php.ini
+    working_dir: /app
+    tty: true
+    stdin_open: true
